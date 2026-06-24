@@ -25,9 +25,9 @@ async fn main() -> Result<(), Box<dyn Error>> {
 
 
     // 🔥 ГЛОБАЛЬНИЙ СЕРВЕР НА ЧИСТОМУ TCP (ПОРТ 443) ДЛЯ ОБХОДУ БЛОКУВАНЬ
-    let bootstrap_str = "/dns4/bootstrap.libp2p.io/tcp/443/p2p/QmNnooDu7bfj99oddSg1Z1Yu1v5gREeXgW36RUpw3eaYXY";
+    let bootstrap_str = "/ip4/3.124.67.191/tcp/22392/p2p/12D3KooWGhN8eRuPXHv8Agbv1SGKCZ5nrUS4P3X8dapatUQD14qL";
     if let Ok(bootstrap_addr) = bootstrap_str.parse::<libp2p::Multiaddr>() {
-        println!("[🌐 HTTPS/443] Пробиваємо NAT через чистий TCP на порту 443...");
+        println!("[🚀 IPv6 P2P] Пробиваємо тунель через чистий IPv6...");
         if let Some(libp2p::multiaddr::Protocol::P2p(bootstrap_peer_id)) = bootstrap_addr.iter().last() {
             transport.swarm.behaviour_mut().kademlia.add_address(&bootstrap_peer_id, bootstrap_addr.clone());
             let _ = transport.swarm.dial(bootstrap_addr);
